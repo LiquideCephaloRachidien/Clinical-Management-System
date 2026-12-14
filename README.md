@@ -3,9 +3,11 @@ If you have any questions please feel free to reach out. Thank you for visiting.
 GitHub: https://github.com/LiquideCephaloRachidien
 LinkedIn: https://www.linkedin.com/in/louis-racine-3a064a300
 
+
+
 //--- CLINICAL MANAGEMENT SYSTEM (Work in progress)---//
 A mini full-stack application designed to simulate a clinical database environment. This system allows healthcare providers to manage patient records through a unified interface, featuring full CRUD capabilities and data filtering.
-The project is currently in progress and many details are subject to change. 
+The project is currently in progress
 
 
 

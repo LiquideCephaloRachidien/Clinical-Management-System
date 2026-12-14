@@ -15,13 +15,13 @@ public class ApiControllers {
     @Autowired
     private PatientRepo patientRepo;
     
-
+    //get patient
     @GetMapping(value = "/patients")
     public List<Patient> getPatient(){
         return patientRepo.findAll();
     }
 
-
+    //save patient
     @PostMapping(value = "/save")
     public String savePatient(@RequestBody Patient patient){
         patientRepo.save(patient);
@@ -29,7 +29,7 @@ public class ApiControllers {
     }
 
 
-
+    //update patient
     @PutMapping(value = "/update/{id}")
     public String updatePatient(@PathVariable long id, @RequestBody Patient patient){
         Patient updatedPatient = patientRepo.findById(id).get();
@@ -46,9 +46,8 @@ public class ApiControllers {
         return "Patient updated";
     }
 
-
    
-
+    //delete patient
     @DeleteMapping (value = "/delete/{id}")
     public String deletePatient (@PathVariable long id){
         Patient deletePatient = patientRepo.findById(id).get();
