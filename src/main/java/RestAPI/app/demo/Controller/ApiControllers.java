@@ -33,15 +33,7 @@ public class ApiControllers {
     @PutMapping(value = "/update/{id}")
     public String updatePatient(@PathVariable long id, @RequestBody Patient patient){
         Patient updatedPatient = patientRepo.findById(id).get();
-        updatedPatient.setFirstName(patient.getFirstName());
-        updatedPatient.setLastName(patient.getLastName());
-        updatedPatient.setAge(patient.getAge());
-        updatedPatient.setGender(patient.getGender());
-        updatedPatient.setPreviousMedId(patient.getPreviousMedId());
-        updatedPatient.setChiefComplaint(patient.getChiefComplaint());
-        updatedPatient.setDiagnosedIllness(patient.getDiagnosedIllness());
-        updatedPatient.setPrescribedMedId(patient.getPrescribedMedId());
-
+        copyIntakeFields(updatedPatient, patient);
         patientRepo.save(updatedPatient);
         return "Patient updated";
     }
@@ -53,6 +45,39 @@ public class ApiControllers {
         Patient deletePatient = patientRepo.findById(id).get();
         patientRepo.delete(deletePatient);
         return "user with id " + id + " deleted";
+    }
+
+    private void copyIntakeFields(Patient target, Patient source){
+        target.setFirstName(source.getFirstName());
+        target.setLastName(source.getLastName());
+        target.setDateOfBirth(source.getDateOfBirth());
+        target.setAge(source.getAge());
+        target.setGender(source.getGender());
+        target.setPhone(source.getPhone());
+        target.setEmail(source.getEmail());
+        target.setChiefComplaint(source.getChiefComplaint());
+        target.setSymptomDetails(source.getSymptomDetails());
+        target.setBodyArea(source.getBodyArea());
+        target.setSymptomOnset(source.getSymptomOnset());
+        target.setSymptomDuration(source.getSymptomDuration());
+        target.setPainLevel(source.getPainLevel());
+        target.setSymptomTrend(source.getSymptomTrend());
+        target.setAssociatedSymptoms(source.getAssociatedSymptoms());
+        target.setAggravatingFactors(source.getAggravatingFactors());
+        target.setRelievingFactors(source.getRelievingFactors());
+        target.setAllergies(source.getAllergies());
+        target.setCurrentMedications(source.getCurrentMedications());
+        target.setPreviousMedId(source.getPreviousMedId());
+        target.setChronicConditions(source.getChronicConditions());
+        target.setPastSurgeries(source.getPastSurgeries());
+        target.setHadSimilarProblemBefore(source.getHadSimilarProblemBefore());
+        target.setSmokingStatus(source.getSmokingStatus());
+        target.setAlcoholUse(source.getAlcoholUse());
+        target.setPregnancyStatus(source.getPregnancyStatus());
+        target.setRedFlagSymptoms(source.getRedFlagSymptoms());
+        target.setAdditionalNotes(source.getAdditionalNotes());
+        target.setDiagnosedIllness(source.getDiagnosedIllness());
+        target.setPrescribedMedId(source.getPrescribedMedId());
     }
 
 }

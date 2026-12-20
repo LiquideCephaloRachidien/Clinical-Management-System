@@ -5,14 +5,14 @@ LinkedIn: https://www.linkedin.com/in/louis-racine-3a064a300
 
 
 
-//--- CLINICAL MANAGEMENT SYSTEM (Work in progress)---//
+//--- CLINICAL MANAGEMENT SYSTEM ---//
 A mini full-stack application designed to simulate a clinical database environment. This system allows healthcare providers to manage patient records through a unified interface, featuring full CRUD capabilities and data filtering.
 The project is currently in progress
 
 
 
 //--- Tech stack ---//
-- Frontend: HTML, CSS, Vanilla JavaScript (Fetch API)
+- Frontend: React, Vite, JavaScript (Fetch API)
 - Backend: Java Spring Boot, Maven, Spring Data JPA (REST)
 - Database: MySQL, H2 
 - Tools: Postman (API testing)
@@ -22,14 +22,14 @@ The project is currently in progress
 //--- Current state of the project ---//
 - Built a RESTful API using Spring Boot to handle data operations, Maven to manage dependencies and JPA to efficiently interact with the database. The project can perform basic CRUD operations on patient objects.
 - The database is currently using MySQL and H2. User can choose between the two
-- HTML, CSS and vanilla JS fetch API are used to connect to the backend
+- A React app in frontend/ is used to connect to the backend
 
 
 
 
 //--- Current functionalities ---//
-- On the web page, you can add a patient, and specify characteristics like age, gender, prescribed medication, etc.
-- characteristics can be modified and deleted
+- On the React intake page, a patient can enter identity details, symptoms, medical history, and safety questions
+- submitted intakes can be edited and deleted
 
 
 
@@ -61,7 +61,8 @@ Note: H2 requires no setup but has no persistence, contrary to MySQL.
   - Run Backend:
       Navigate to the root and run ./mvnw spring-boot:run.
   - Run Frontend:
-      Open src/main/html-css-js/website.html in any modern web browser.
+      Navigate to frontend/, run npm install once, then npm run dev.
+      Open the local URL Vite prints, usually http://localhost:5173.
 
 //--- Foreseeable next steps ---//
 - Integrate a H2 database to allow portability of the program and place it as default

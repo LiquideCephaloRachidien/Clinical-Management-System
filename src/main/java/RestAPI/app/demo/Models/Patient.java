@@ -2,10 +2,17 @@ package RestAPI.app.demo.Models;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
-import jakarta.persistence.*;;
+import jakarta.persistence.*;
 
 @Entity
-@JsonPropertyOrder({ "id", "firstName", "lastName", "age", "gender", "previousMedId", "chiefComplaint", "diagnosedIllness", "prescribedMedId" })
+@JsonPropertyOrder({
+    "id", "firstName", "lastName", "dateOfBirth", "age", "gender", "phone", "email",
+    "chiefComplaint", "symptomDetails", "bodyArea", "symptomOnset", "symptomDuration",
+    "painLevel", "symptomTrend", "associatedSymptoms", "aggravatingFactors", "relievingFactors",
+    "allergies", "currentMedications", "previousMedId", "chronicConditions", "pastSurgeries",
+    "hadSimilarProblemBefore", "smokingStatus", "alcoholUse", "pregnancyStatus",
+    "redFlagSymptoms", "additionalNotes", "diagnosedIllness", "prescribedMedId"
+})
 public class Patient {
 
     @Id
@@ -19,16 +26,82 @@ public class Patient {
     private String lastName;
 
     @Column
+    private String dateOfBirth;
+
+    @Column
     private int age;
 
     @Column
-    private char gender; //m for male, f for female
+    private String gender;
 
     @Column
-    private String previousMedId; //previously taken medication by the patient 
+    private String phone;
 
     @Column
+    private String email;
+
+    @Column(length = 1000)
     private String chiefComplaint;
+
+    @Column(length = 2000)
+    private String symptomDetails;
+
+    @Column
+    private String bodyArea;
+
+    @Column
+    private String symptomOnset;
+
+    @Column
+    private String symptomDuration;
+
+    @Column
+    private Integer painLevel;
+
+    @Column
+    private String symptomTrend;
+
+    @Column(length = 1000)
+    private String associatedSymptoms;
+
+    @Column(length = 1000)
+    private String aggravatingFactors;
+
+    @Column(length = 1000)
+    private String relievingFactors;
+
+    @Column(length = 1000)
+    private String allergies;
+
+    @Column(length = 1000)
+    private String currentMedications;
+
+    @Column
+    private String previousMedId; //previously taken medication by the patient
+
+    @Column(length = 1000)
+    private String chronicConditions;
+
+    @Column(length = 1000)
+    private String pastSurgeries;
+
+    @Column
+    private String hadSimilarProblemBefore;
+
+    @Column
+    private String smokingStatus;
+
+    @Column
+    private String alcoholUse;
+
+    @Column
+    private String pregnancyStatus;
+
+    @Column(length = 1000)
+    private String redFlagSymptoms;
+
+    @Column(length = 2000)
+    private String additionalNotes;
 
     @Column
     private String diagnosedIllness;
@@ -38,8 +111,6 @@ public class Patient {
 
     //i plan on linking previousMedId and prescribedMedId to the open FDA's list of drugs
 
-
-    //getter and setter for id
     public long getId(){
         return id;
     }
@@ -48,7 +119,6 @@ public class Patient {
         this.id = id;
     }
 
-    //getter and setter for firstName
     public String getFirstName(){
         return firstName;
     }
@@ -57,7 +127,6 @@ public class Patient {
         this.firstName = firstName;
     }
 
-    //getter and setter for lastName
     public String getLastName(){
         return lastName;
     }
@@ -66,7 +135,14 @@ public class Patient {
         this.lastName = lastName;
     }
 
-    //getter and setter for age
+    public String getDateOfBirth(){
+        return dateOfBirth;
+    }
+
+    public void setDateOfBirth(String dateOfBirth){
+        this.dateOfBirth = dateOfBirth;
+    }
+
     public int getAge(){
         return age;
     }
@@ -75,25 +151,30 @@ public class Patient {
         this.age = age;
     }
 
-    //getter and setter for gender
-    public char getGender(){
+    public String getGender(){
         return gender;
     }
 
-    public void setGender(char gender){
+    public void setGender(String gender){
         this.gender = gender;
     }
 
-    //getter and setter for previousMedId
-    public String getPreviousMedId(){
-        return previousMedId;
+    public String getPhone(){
+        return phone;
     }
 
-    public void setPreviousMedId(String previousMedId){
-        this.previousMedId = previousMedId;
+    public void setPhone(String phone){
+        this.phone = phone;
     }
 
-    //getter and setter for chiefComplaint
+    public String getEmail(){
+        return email;
+    }
+
+    public void setEmail(String email){
+        this.email = email;
+    }
+
     public String getChiefComplaint(){
         return chiefComplaint;
     }
@@ -102,7 +183,166 @@ public class Patient {
         this.chiefComplaint = chiefComplaint;
     }
 
-    //getter and setter for diagnosed illness
+    public String getSymptomDetails(){
+        return symptomDetails;
+    }
+
+    public void setSymptomDetails(String symptomDetails){
+        this.symptomDetails = symptomDetails;
+    }
+
+    public String getBodyArea(){
+        return bodyArea;
+    }
+
+    public void setBodyArea(String bodyArea){
+        this.bodyArea = bodyArea;
+    }
+
+    public String getSymptomOnset(){
+        return symptomOnset;
+    }
+
+    public void setSymptomOnset(String symptomOnset){
+        this.symptomOnset = symptomOnset;
+    }
+
+    public String getSymptomDuration(){
+        return symptomDuration;
+    }
+
+    public void setSymptomDuration(String symptomDuration){
+        this.symptomDuration = symptomDuration;
+    }
+
+    public Integer getPainLevel(){
+        return painLevel;
+    }
+
+    public void setPainLevel(Integer painLevel){
+        this.painLevel = painLevel;
+    }
+
+    public String getSymptomTrend(){
+        return symptomTrend;
+    }
+
+    public void setSymptomTrend(String symptomTrend){
+        this.symptomTrend = symptomTrend;
+    }
+
+    public String getAssociatedSymptoms(){
+        return associatedSymptoms;
+    }
+
+    public void setAssociatedSymptoms(String associatedSymptoms){
+        this.associatedSymptoms = associatedSymptoms;
+    }
+
+    public String getAggravatingFactors(){
+        return aggravatingFactors;
+    }
+
+    public void setAggravatingFactors(String aggravatingFactors){
+        this.aggravatingFactors = aggravatingFactors;
+    }
+
+    public String getRelievingFactors(){
+        return relievingFactors;
+    }
+
+    public void setRelievingFactors(String relievingFactors){
+        this.relievingFactors = relievingFactors;
+    }
+
+    public String getAllergies(){
+        return allergies;
+    }
+
+    public void setAllergies(String allergies){
+        this.allergies = allergies;
+    }
+
+    public String getCurrentMedications(){
+        return currentMedications;
+    }
+
+    public void setCurrentMedications(String currentMedications){
+        this.currentMedications = currentMedications;
+    }
+
+    public String getPreviousMedId(){
+        return previousMedId;
+    }
+
+    public void setPreviousMedId(String previousMedId){
+        this.previousMedId = previousMedId;
+    }
+
+    public String getChronicConditions(){
+        return chronicConditions;
+    }
+
+    public void setChronicConditions(String chronicConditions){
+        this.chronicConditions = chronicConditions;
+    }
+
+    public String getPastSurgeries(){
+        return pastSurgeries;
+    }
+
+    public void setPastSurgeries(String pastSurgeries){
+        this.pastSurgeries = pastSurgeries;
+    }
+
+    public String getHadSimilarProblemBefore(){
+        return hadSimilarProblemBefore;
+    }
+
+    public void setHadSimilarProblemBefore(String hadSimilarProblemBefore){
+        this.hadSimilarProblemBefore = hadSimilarProblemBefore;
+    }
+
+    public String getSmokingStatus(){
+        return smokingStatus;
+    }
+
+    public void setSmokingStatus(String smokingStatus){
+        this.smokingStatus = smokingStatus;
+    }
+
+    public String getAlcoholUse(){
+        return alcoholUse;
+    }
+
+    public void setAlcoholUse(String alcoholUse){
+        this.alcoholUse = alcoholUse;
+    }
+
+    public String getPregnancyStatus(){
+        return pregnancyStatus;
+    }
+
+    public void setPregnancyStatus(String pregnancyStatus){
+        this.pregnancyStatus = pregnancyStatus;
+    }
+
+    public String getRedFlagSymptoms(){
+        return redFlagSymptoms;
+    }
+
+    public void setRedFlagSymptoms(String redFlagSymptoms){
+        this.redFlagSymptoms = redFlagSymptoms;
+    }
+
+    public String getAdditionalNotes(){
+        return additionalNotes;
+    }
+
+    public void setAdditionalNotes(String additionalNotes){
+        this.additionalNotes = additionalNotes;
+    }
+
     public String getDiagnosedIllness(){
         return diagnosedIllness;
     }
@@ -111,7 +351,6 @@ public class Patient {
         this.diagnosedIllness = diagnosedIllness;
     }
 
-    //getter and setter for prescribed medication id
     public String getPrescribedMedId(){
         return prescribedMedId;
     }
@@ -119,7 +358,4 @@ public class Patient {
     public void setPrescribedMedId(String prescribedMedId){
         this.prescribedMedId = prescribedMedId;
     }
-
-
 }
-
