@@ -1,3 +1,5 @@
+//react client: runs in the browser. it asks, the controller answers
+
 const BASE_URL = 'http://localhost:8080';
 
 export async function getPatients() {

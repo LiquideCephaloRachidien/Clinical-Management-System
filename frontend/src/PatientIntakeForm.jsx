@@ -76,17 +76,22 @@ export default function PatientIntakeForm({
 
   const showEmergencyNotice = form.redFlagSymptoms.length > 0;
 
+  
   return (
     <form className="intake-form" onSubmit={onSubmit}>
       <div className="form-intro">
-        <p className="eyebrow">Patient intake</p>
-        <h1>Tell us what is going on</h1>
+        {/*<p className="eyebrow">Patient intake</p>*/}
+        <h1>Please answer this form to get triaged with a health practicionner. </h1>
         <p>
           Answer as completely as you can. These details will later help a
           pre-diagnosis step and match you with the right health practitioner.
+          <br />
+          If you are not able to fill up this form due to a disability, if you require assistance,
+          or if you prefer to be triaged by a person, please take a number and sit in the waiting room.
+          A nurse will call you shortly. 
         </p>
         <p className="demo-note">
-          Demo form only. <strong>This is not a medical diagnosis.</strong> If you are in
+          <strong>This is not a medical diagnosis.</strong> If you are in
           immediate danger, call emergency services now.
         </p>
       </div>

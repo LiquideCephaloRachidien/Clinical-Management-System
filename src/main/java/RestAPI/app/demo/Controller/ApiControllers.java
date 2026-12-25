@@ -1,3 +1,5 @@
+//springboot server: listens to requests from the client through api.js, and answers
+
 package RestAPI.app.demo.Controller;
 
 import java.util.List;
