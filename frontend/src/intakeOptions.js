@@ -131,6 +131,40 @@ export const EMPTY_INTAKE = {
   additionalNotes: '',
 };
 
+export function createMockIntake() {
+  const dateOfBirth = '1994-05-12';
+
+  return {
+    firstName: 'Maya',
+    lastName: 'Chen',
+    dateOfBirth,
+    age: ageFromDateOfBirth(dateOfBirth),
+    gender: 'female',
+    phone: '(514) 555-0148',
+    email: 'maya.chen@clinic.org',
+    chiefComplaint: 'Headache and light sensitivity for two days.',
+    symptomDetails: 'Dull ache behind the eyes that gets worse with screens. No vomiting.',
+    bodyArea: 'head_neuro',
+    symptomOnset: '1_3_days',
+    symptomDuration: '1_3_days',
+    painLevel: '4',
+    symptomTrend: 'same',
+    associatedSymptoms: ['headache', 'fatigue'],
+    aggravatingFactors: 'Bright lights and skipped meals.',
+    relievingFactors: 'Resting in a dark room.',
+    allergies: 'none',
+    currentMedications: 'none',
+    chronicConditions: 'none',
+    pastSurgeries: 'none',
+    hadSimilarProblemBefore: 'no',
+    smokingStatus: 'never',
+    alcoholUse: 'occasional',
+    pregnancyStatus: 'not_applicable',
+    redFlagSymptoms: [],
+    additionalNotes: 'Mock intake for testing.',
+  };
+}
+
 export function splitList(value) {
   if (!value) return [];
   return value.split(',').map((item) => item.trim()).filter(Boolean);

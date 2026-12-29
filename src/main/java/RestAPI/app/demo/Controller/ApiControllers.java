@@ -8,6 +8,8 @@ import RestAPI.app.demo.Repo.PatientRepo;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -25,19 +27,29 @@ public class ApiControllers {
 
     //save patient
     @PostMapping(value = "/save")
-    public String savePatient(@RequestBody Patient patient){
+    public ResponseEntity<String> savePatient(@RequestBody Patient patient){
+        String validationError = prepareAboutYou(patient);
+        if (validationError != null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(validationError);
+        }
+
         patientRepo.save(patient);
-        return "Patient logged";
+        return ResponseEntity.ok("Patient logged");
     }
 
 
     //update patient
     @PutMapping(value = "/update/{id}")
-    public String updatePatient(@PathVariable long id, @RequestBody Patient patient){
+    public ResponseEntity<String> updatePatient(@PathVariable long id, @RequestBody Patient patient){
+        String validationError = prepareAboutYou(patient);
+        if (validationError != null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(validationError);
+        }
+
         Patient updatedPatient = patientRepo.findById(id).get();
         copyIntakeFields(updatedPatient, patient);
         patientRepo.save(updatedPatient);
-        return "Patient updated";
+        return ResponseEntity.ok("Patient updated");
     }
 
    
@@ -47,6 +59,11 @@ public class ApiControllers {
         Patient deletePatient = patientRepo.findById(id).get();
         patientRepo.delete(deletePatient);
         return "user with id " + id + " deleted";
+    }
+
+    private String prepareAboutYou(Patient patient) {
+        PatientIntakeValidator.normalizeAboutYou(patient);
+        return PatientIntakeValidator.validateAboutYou(patient);
     }
 
     private void copyIntakeFields(Patient target, Patient source){

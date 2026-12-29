@@ -4,6 +4,17 @@
   padding: 32px 0 64px;
 }
 
+.header-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.fill-mock-btn {
+  border: 2px solid #000;
+  box-shadow: none;
+}
+
 .app-header {
   display: block;
   /*justify-content: space-between;*/
@@ -111,8 +122,13 @@
   color: #1d332c;
 }
 
-.field-hint {
+.field-hint,
+.field-error {
   font-size: 0.85rem;
+}
+
+.field-error {
+  color: #8d2b2b;
 }
 
 input,
@@ -133,6 +149,12 @@ select:focus,
 textarea:focus {
   outline: 2px solid #7fb8a6;
   border-color: #2f6f5e;
+}
+
+input.invalid,
+input.invalid:focus {
+  border-color: #c0392b;
+  outline: 2px solid #c0392b;
 }
 
 input[type='range'] {

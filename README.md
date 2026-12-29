@@ -65,11 +65,9 @@ Note: H2 requires no setup but has no persistence, contrary to MySQL.
       Open the local URL Vite prints, usually http://localhost:5173.
 
 //--- Foreseeable next steps ---//
-- Integrate a H2 database to allow portability of the program and place it as default
-- Build the back end logic to allow smooth handling of patient records and be able to perform operations such as filtering
-- Improve the front end to match the general theme and refactor variables
-- Add exception handling to handle invalid user data and prevent future features from crashing the program
-- add program improvements to improve back end efficiency (ex. replacing arrays by hashmaps where more efficient) 
+- Divide the form into two: Patient without appointment, patient with appointment
+- Rigorous frontend validation of user input
+- Rigorous backend validation of user input
 
 I plan on eventually connecting the open FDA API to this project so that a user can get detailed information on medication associated to patients. 
 
@@ -78,6 +76,8 @@ I plan on eventually connecting the open FDA API to this project so that a user 
 
 
 //--- Versions ---//
+Version 3: Replaced regular HTMl/CSS/JS for React. 
+
 Version 2: Fixed: Added an H2 database. The program can now function without prior setup and features two database modes
 
 Version 1.1: Changed default class "user" into "patient" and added medical-setting attributes to better match the overall theme of the project

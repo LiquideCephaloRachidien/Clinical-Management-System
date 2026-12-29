@@ -4,9 +4,16 @@ import PatientIntakeForm from './PatientIntakeForm.jsx';
 import PatientRecords from './PatientRecords.jsx';
 import {
   EMPTY_INTAKE,
+  createMockIntake,
   joinList,
   splitList,
 } from './intakeOptions.js';
+import {
+  formatPhoneNumber,
+  hasFieldErrors,
+  validateAboutYou,
+  validateAboutYouField,
+} from './validateIntake.js';
 import './App.css';
 
 function toForm(patient) {
@@ -16,7 +23,7 @@ function toForm(patient) {
     dateOfBirth: patient.dateOfBirth || '',
     age: patient.age === 0 || patient.age ? String(patient.age) : '',
     gender: patient.gender || '',
-    phone: patient.phone || '',
+    phone: formatPhoneNumber(patient.phone || ''),
     email: patient.email || '',
     chiefComplaint: patient.chiefComplaint || '',
     symptomDetails: patient.symptomDetails || '',
@@ -79,6 +86,7 @@ function toPayload(form) {
 export default function App() {
   const [patients, setPatients] = useState([]);
   const [form, setForm] = useState(EMPTY_INTAKE);
+  const [fieldErrors, setFieldErrors] = useState({});
   const [editingId, setEditingId] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -116,7 +124,16 @@ export default function App() {
   }, []);
 
   function handleChange(field, value) {
-    setForm((current) => ({ ...current, [field]: value }));
+    const nextValue = field === 'phone' ? formatPhoneNumber(value) : value;
+    setForm((current) => ({ ...current, [field]: nextValue }));
+    setFieldErrors((current) => ({ ...current, [field]: '' }));
+  }
+
+  function handleBlurField(field, value) {
+    setFieldErrors((current) => ({
+      ...current,
+      [field]: validateAboutYouField(field, value),
+    }));
   }
 
   function handleToggleList(field, value) {
@@ -131,11 +148,26 @@ export default function App() {
 
   function resetForm() {
     setForm(EMPTY_INTAKE);
+    setFieldErrors({});
     setEditingId(null);
+  }
+
+  function fillMockIntake() {
+    setForm(createMockIntake());
+    setFieldErrors({});
+    setError('');
+    setStatus('');
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
+    const aboutYouErrors = validateAboutYou(form);
+    setFieldErrors(aboutYouErrors);
+    if (hasFieldErrors(aboutYouErrors)) {
+      setError('Please correct the highlighted fields in About you.');
+      return;
+    }
+
     setSubmitting(true);
     setError('');
     setStatus('');
@@ -151,8 +183,8 @@ export default function App() {
       }
       resetForm();
       await loadPatients();
-    } catch {
-      setError('Could not save this intake. Check that the backend is running.');
+    } catch (err) {
+      setError(err.message || 'Could not save this intake. Check that the backend is running.');
     } finally {
       setSubmitting(false);
     }
@@ -161,6 +193,7 @@ export default function App() {
   function handleEdit(patient) {
     setEditingId(patient.id);
     setForm(toForm(patient));
+    setFieldErrors({});
     setStatus('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -179,6 +212,11 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="app-header">
+        <div className="header-actions">
+          <button type="button" className="secondary-btn fill-mock-btn" onClick={fillMockIntake}>
+            Fill mock data
+          </button>
+        </div>
         <p className="mainTitle">Clinical Management System</p>
         <p className="subTitle">Patient check-in</p>
       </header>
@@ -187,10 +225,12 @@ export default function App() {
 
       <PatientIntakeForm
         form={form}
+        fieldErrors={fieldErrors}
         editingId={editingId}
         submitting={submitting}
         error={error}
         onChange={handleChange}
+        onBlurField={handleBlurField}
         onToggleList={handleToggleList}
         onSubmit={handleSubmit}
         onCancelEdit={resetForm}

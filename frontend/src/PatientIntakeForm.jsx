@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react';
 import {
   ALCOHOL_OPTIONS,
   ASSOCIATED_SYMPTOMS,
@@ -12,13 +13,87 @@ import {
   YES_NO_OPTIONS,
   ageFromDateOfBirth,
 } from './intakeOptions.js';
+import {
+  caretAfterPhoneDigits,
+  deletePhoneDigit,
+  formatPhoneNumber,
+  phoneDigits,
+} from './validateIntake.js';
 
-function Field({ id, label, hint, children }) {
+function PhoneField({ value, error, onChange, onBlur }) {
+  const inputRef = useRef(null);
+  const pendingCaret = useRef(null);
+
+  useLayoutEffect(() => {
+    if (pendingCaret.current == null || !inputRef.current) return;
+    const caret = pendingCaret.current;
+    pendingCaret.current = null;
+    inputRef.current.setSelectionRange(caret, caret);
+  }, [value]);
+
+  function commitPhone(nextValue, caret) {
+    pendingCaret.current = caret;
+    if (nextValue === value) {
+      inputRef.current?.setSelectionRange(caret, caret);
+      pendingCaret.current = null;
+      return;
+    }
+    onChange(nextValue);
+  }
+
+  function handleChange(event) {
+    const raw = event.target.value;
+    const caret = event.target.selectionStart ?? raw.length;
+    const digitsBeforeCaret = phoneDigits(raw.slice(0, caret)).length;
+    const formatted = formatPhoneNumber(raw);
+    commitPhone(formatted, caretAfterPhoneDigits(formatted, digitsBeforeCaret));
+  }
+
+  function handleKeyDown(event) {
+    const input = event.currentTarget;
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+    if (start == null || end == null || start !== end) return;
+
+    if (event.key === 'Backspace') {
+      event.preventDefault();
+      const result = deletePhoneDigit(input.value, start, 'backward');
+      commitPhone(result.value, result.caret);
+      return;
+    }
+
+    if (event.key === 'Delete') {
+      event.preventDefault();
+      const result = deletePhoneDigit(input.value, start, 'forward');
+      commitPhone(result.value, result.caret);
+    }
+  }
+
+  return (
+    <Field id="phone" label="Phone number" error={error}>
+      <input
+        ref={inputRef}
+        id="phone"
+        type="tel"
+        value={value}
+        onChange={handleChange}
+        onKeyDown={handleKeyDown}
+        onBlur={onBlur}
+        className={error ? 'invalid' : ''}
+        placeholder="(123) 456-7890"
+        required
+      />
+    </Field>
+  );
+}
+
+function Field({ id, label, hint, error, children }) {
   return (
     <label className="field" htmlFor={id}>
       <span className="field-label">{label}</span>
       {children}
-      {hint ? <span className="field-hint">{hint}</span> : null}
+      {error ? <span className="field-error">{error}</span> : null}
+      {!error && hint ? <span className="field-hint">{hint}</span> : null}
     </label>
   );
 }
@@ -60,10 +135,12 @@ function CheckboxGroup({ legend, options, values, onToggle }) {
 
 export default function PatientIntakeForm({
   form,
+  fieldErrors,
   editingId,
   submitting,
   error,
   onChange,
+  onBlurField,
   onToggleList,
   onSubmit,
   onCancelEdit,
@@ -108,19 +185,25 @@ export default function PatientIntakeForm({
       <section className="form-section">
         <h2>About you</h2>
         <div className="field-grid">
-          <Field id="firstName" label="First name">
+          <Field id="firstName" label="First name" error={fieldErrors.firstName}>
             <input
               id="firstName"
               value={form.firstName}
               onChange={(event) => onChange('firstName', event.target.value)}
+              onBlur={(event) => onBlurField('firstName', event.target.value)}
+              className={fieldErrors.firstName ? 'invalid' : ''}
+              maxLength={50}
               required
             />
           </Field>
-          <Field id="lastName" label="Last name">
+          <Field id="lastName" label="Last name" error={fieldErrors.lastName}>
             <input
               id="lastName"
               value={form.lastName}
               onChange={(event) => onChange('lastName', event.target.value)}
+              onBlur={(event) => onBlurField('lastName', event.target.value)}
+              className={fieldErrors.lastName ? 'invalid' : ''}
+              maxLength={50}
               required
             />
           </Field>
@@ -144,21 +227,21 @@ export default function PatientIntakeForm({
             options={GENDER_OPTIONS}
             required
           />
-          <Field id="phone" label="Phone number">
-            <input
-              id="phone"
-              type="tel"
-              value={form.phone}
-              onChange={(event) => onChange('phone', event.target.value)}
-              required
-            />
-          </Field>
-          <Field id="email" label="Email">
+          <PhoneField
+            value={form.phone}
+            error={fieldErrors.phone}
+            onChange={(nextValue) => onChange('phone', nextValue)}
+            onBlur={(event) => onBlurField('phone', event.target.value)}
+          />
+          <Field id="email" label="Email" error={fieldErrors.email}>
             <input
               id="email"
               type="email"
               value={form.email}
               onChange={(event) => onChange('email', event.target.value)}
+              onBlur={(event) => onBlurField('email', event.target.value)}
+              className={fieldErrors.email ? 'invalid' : ''}
+              placeholder="name@example.com"
               required
             />
           </Field>

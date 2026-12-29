@@ -2,6 +2,11 @@
 
 const BASE_URL = 'http://localhost:8080';
 
+async function readError(res, fallback) {
+  const message = await res.text();
+  throw new Error(message || fallback);
+}
+
 export async function getPatients() {
   const res = await fetch(`${BASE_URL}/patients`);
   if (!res.ok) {
@@ -17,7 +22,7 @@ export async function savePatient(patient) {
     body: JSON.stringify(patient),
   });
   if (!res.ok) {
-    throw new Error('Failed to save patient');
+    await readError(res, 'Failed to save patient');
   }
 }
 
@@ -28,7 +33,7 @@ export async function updatePatient(id, patient) {
     body: JSON.stringify(patient),
   });
   if (!res.ok) {
-    throw new Error('Failed to update patient');
+    await readError(res, 'Failed to update patient');
   }
 }
 
